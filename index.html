@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Thói quen trong tuần</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#E9EFFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0F1E" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Thói quen">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+if(!window.claude)window.claude={standalone:true,use:async function(n){
+  if(n!=='downloads')return null;
+  return{save:async function(r){
+    var ics=/\.ics$/i.test(r.filename),type=ics?'text/calendar':'application/json';
+    var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    if(ios&&navigator.share&&navigator.canShare){
+      var types=[type+';charset=utf-8','text/plain'];
+      for(var i=0;i<types.length;i++){
+        try{
+          var f=new File([r.data],r.filename,{type:types[i]});
+          if(!navigator.canShare({files:[f]}))continue;
+          await navigator.share({files:[f],title:r.filename});return;
+        }catch(e){
+          if(e&&e.name==='AbortError'){var x=new Error('declined');x.code='declined';throw x}
+          break;
+        }
+      }
+    }
+    var b=new Blob([r.data],{type:type+';charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');
+    a.href=u;a.download=r.filename;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(u)},4000);
+  }};
+}};
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E9EFFB;--ink:#13202E;--muted:#55657A;--line:rgba(20,40,70,.14);--on:#fff;--warn:#B3261E;
+  --glass:rgba(255,255,255,.62);--glass-b:rgba(255,255,255,.85);--shadow:0 10px 30px rgba(40,55,100,.12);
+  --b1:rgba(99,102,241,.40);--b2:rgba(236,72,153,.30);--b3:rgba(20,184,166,.34);--b4:rgba(245,158,11,.32);
+  --water:#1F6FC0;--move:#B85A0A;--rest:#6554C8;--c4:#0B7A6B;--c5:#B3307E;--c6:#6E7A12;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A0F1E;--ink:#E9EFF6;--muted:#9AA8BA;--line:rgba(255,255,255,.14);--on:#0A0F1E;--warn:#FF8F85;
+    --glass:rgba(22,30,54,.58);--glass-b:rgba(255,255,255,.12);--shadow:0 12px 36px rgba(0,0,0,.5);
+    --b1:rgba(99,102,241,.42);--b2:rgba(236,72,153,.30);--b3:rgba(20,184,166,.30);--b4:rgba(245,158,11,.22);
+    --water:#58A9F2;--move:#F5A63A;--rest:#A094F4;--c4:#4FCDB5;--c5:#F28CC4;--c6:#C6D45C;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A0F1E;--ink:#E9EFF6;--muted:#9AA8BA;--line:rgba(255,255,255,.14);--on:#0A0F1E;--warn:#FF8F85;
+  --glass:rgba(22,30,54,.58);--glass-b:rgba(255,255,255,.12);--shadow:0 12px 36px rgba(0,0,0,.5);
+  --b1:rgba(99,102,241,.42);--b2:rgba(236,72,153,.30);--b3:rgba(20,184,166,.30);--b4:rgba(245,158,11,.22);
+  --water:#58A9F2;--move:#F5A63A;--rest:#A094F4;--c4:#4FCDB5;--c5:#F28CC4;--c6:#C6D45C;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%;min-height:100vh}
+body::before{content:"";position:fixed;inset:-15%;z-index:-1;pointer-events:none;
+  background:radial-gradient(40% 35% at 15% 10%,var(--b1),transparent 70%),radial-gradient(35% 30% at 90% 15%,var(--b2),transparent 70%),radial-gradient(40% 35% at 85% 90%,var(--b3),transparent 70%),radial-gradient(35% 30% at 10% 85%,var(--b4),transparent 70%);
+  animation:drift 28s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(2%,-2%,0) scale(1.06)}}
+main{max-width:960px;margin:0 auto;padding:12px 14px 32px}
+.card,.habit,.pset,.tabs{background:var(--glass);border:1px solid var(--glass-b);border-radius:18px;box-shadow:var(--shadow);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+.card{padding:16px}
+.hero{display:grid;gap:7px;margin-bottom:10px;padding:10px 14px 11px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:26px}
+h1{font-size:1.1rem;line-height:1.2;font-weight:700;margin:0;letter-spacing:-.01em;color:var(--ink);background:linear-gradient(90deg,var(--water),var(--rest),var(--c5));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.range{font-weight:600;font-size:.95rem;text-align:center;flex:1}
+.nav button{width:32px;height:32px;border-radius:50%;border:1px solid var(--glass-b);background:var(--glass);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.nav button:hover{border-color:var(--rest)}
+.sum{display:flex;flex-wrap:wrap;gap:0 14px;color:var(--muted);font-size:.8rem}
+.sum b{color:var(--ink);font-weight:600}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--water),var(--rest),var(--c5));border-radius:4px;transition:width .35s ease}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:.7rem;color:var(--muted)}
+.days{width:100%;max-width:360px;margin:0 auto;padding:8px 10px}
+.cap{margin:0 0 4px;text-align:center;font-size:.7rem;color:var(--muted)}
+.sd{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;border-radius:10px}
+.sd i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line)}
+.sd.full i{background:linear-gradient(135deg,var(--water),var(--rest));border-color:transparent}
+.sd.today{background:color-mix(in srgb,var(--rest) 15%,transparent);color:var(--ink);font-weight:600}
+.btn{display:inline-block;padding:10px 20px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--rest),var(--water));color:var(--on);font:inherit;font-weight:600;font-size:.92rem;cursor:pointer;box-shadow:0 6px 16px color-mix(in srgb,var(--rest) 35%,transparent)}
+.btn[hidden]{display:none}
+#now{padding:5px 12px;font-size:.78rem}
+.acts{display:flex;align-items:center;gap:8px}
+.ico{width:32px;height:32px;border-radius:50%;border:1px solid var(--glass-b);background:var(--glass);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.ico:hover{border-color:var(--rest)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;margin-bottom:10px;border-radius:16px}
+.tab{border:0;background:transparent;color:var(--muted);font:inherit;font-size:.85rem;font-weight:600;padding:8px 2px;border-radius:12px;cursor:pointer}
+.tab[aria-selected="true"]{background:linear-gradient(135deg,var(--rest),var(--water));color:var(--on);box-shadow:0 4px 12px color-mix(in srgb,var(--rest) 40%,transparent)}
+.panel{display:grid;gap:12px;align-content:start}
+.panel[hidden]{display:none}
+#alerts{display:grid;gap:8px}
+#alerts:empty{display:none}
+.alert{padding:10px 12px;border-radius:12px;font-size:.9rem;line-height:1.4}
+.alert b{font-weight:600}
+.alert.due{background:linear-gradient(135deg,var(--water),var(--rest));color:var(--on)}
+.alert.late,.alert.warn{border-left:4px solid var(--warn);background:color-mix(in srgb,var(--warn) 11%,var(--glass))}
+#app{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+#p-track .hint{text-align:center}
+.habit{position:relative;overflow:hidden;flex:1 1 290px;max-width:360px;padding:14px 12px 10px;background:linear-gradient(165deg,color-mix(in srgb,var(--hc) 16%,transparent),transparent 55%),var(--glass)}
+.habit::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--hc),transparent)}
+.hh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.hh h2{font-size:1rem;font-weight:600;margin:0;color:var(--hc);min-width:0}
+.hh span{flex:none;font-size:.76rem;font-weight:600;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--hc) 18%,transparent);color:var(--hc);font-variant-numeric:tabular-nums}
+.meta{margin:0 0 6px;font-size:.74rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cells{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.col{display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 0 4px;border-radius:12px;min-width:0}
+.col.today{background:color-mix(in srgb,var(--hc) 14%,transparent)}
+.dn{font-size:.66rem;color:var(--muted);line-height:1.15;text-align:center}
+.dn b{display:block;font-size:.78rem;color:var(--ink);font-weight:600}
+.cell{position:relative;width:100%;max-width:34px;aspect-ratio:1;min-width:0;border-radius:50%;border:2px solid color-mix(in srgb,var(--hc) 45%,transparent);background:color-mix(in srgb,var(--hc) 8%,transparent);color:var(--on);cursor:pointer;padding:0;display:grid;place-items:center;transition:transform .12s}
+.cell:hover{border-color:var(--hc)}
+.cell.off:not(.on){opacity:.42}
+.cell>*{grid-area:1/1}
+.cell span{font-weight:600;font-size:.8rem;color:var(--hc)}
+.cell svg{width:54%;height:54%;opacity:0;transform:scale(.6);transition:opacity .15s,transform .15s}
+.cell.on{background:linear-gradient(135deg,var(--hc),color-mix(in srgb,var(--hc) 72%,#fff));border-color:transparent;box-shadow:0 4px 12px color-mix(in srgb,var(--hc) 45%,transparent)}
+.cell.on svg{opacity:1;transform:scale(1)}
+.cell.pop{animation:pop .22s ease}
+@keyframes pop{50%{transform:scale(.88)}}
+input,select,textarea{font:inherit;font-size:.92rem;color:var(--ink);background:color-mix(in srgb,var(--bg) 45%,transparent);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%;min-width:0}
+.amt{height:24px;padding:2px 0;text-align:center;font-size:.72rem;border-radius:8px;-moz-appearance:textfield}
+.amt::-webkit-outer-spin-button,.amt::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+textarea{min-height:96px;resize:vertical}
+.sec{font-size:1.05rem;font-weight:700;margin:0 0 8px}
+.hint{margin:0 0 4px;color:var(--muted);font-size:.84rem}
+.rv{display:grid;grid-template-columns:1.1fr 1.3fr auto;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:.9rem}
+.rv b{font-weight:600;text-align:right}
+.rv.tt{font-weight:600}
+.verdict{margin:0 0 6px;font-weight:600}
+.trsel{max-width:280px;margin-bottom:6px}
+.tr h3{font-size:.95rem;font-weight:600;margin:16px 0 4px}
+.tr svg{display:block;width:100%;height:auto}
+.tr text{fill:var(--muted);font-size:9.5px;text-anchor:middle;font-family:inherit}
+.tr text.cur{fill:var(--ink);font-weight:600}
+#settings{display:grid;gap:10px}
+.pset{overflow:hidden}
+.pset summary{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;list-style:none;font-weight:600}
+.pset summary::-webkit-details-marker{display:none}
+.pset summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
+.pset[open] summary::after{transform:rotate(-135deg)}
+.pset summary span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pset summary small{color:var(--muted);font-weight:500;font-size:.8rem}
+.sw{flex:none;width:12px;height:12px;border-radius:50%;background:var(--hc);box-shadow:0 0 10px var(--hc)}
+.pbody{padding:12px 14px 14px;border-top:1px solid var(--line)}
+.ph{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.ph .nm{font-weight:600;color:var(--hc)}
+.del{flex:none;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--warn);font:inherit;font-size:.82rem;cursor:pointer}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--muted)}
+.chips{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0 2px}
+.chip{padding:9px 0;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:.85rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--hc),color-mix(in srgb,var(--hc) 72%,#fff));border-color:transparent;color:var(--on)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.add .fields{margin-bottom:14px}
+.ics .fields{margin:10px 0 14px}
+.icslist{display:grid;gap:6px;margin:8px 0 2px}
+.ii{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--hc) 12%,transparent);font-size:.88rem}
+.ii span{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ii small{color:var(--muted);font-size:.78rem;text-align:right}
+.ii.skip{background:transparent;border:1px dashed var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn.alt{background:var(--glass);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.gconf{margin-top:10px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--warn) 9%,var(--glass));border:1px solid var(--line)}
+.gconf p{margin:0 0 10px;font-size:.9rem}
+.gconf[hidden]{display:none}
+.lnk{background:none;border:0;padding:6px 0;color:var(--muted);text-decoration:underline;font:inherit;font-size:.8rem;cursor:pointer}
+.lnk[hidden]{display:none}
+#gRes:empty{display:none}
+.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+#icsText{margin-top:10px}
+#addMsg{margin:8px 0 0;font-size:.85rem;color:var(--warn)}
+.bk{display:grid;gap:12px}
+.bk .btn{justify-self:start}
+.bk .hint{margin:0}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.note{margin:22px 0 0;text-align:center;color:var(--muted);font-size:.8rem}
+button,input,select,textarea,summary{touch-action:manipulation}
+@media (max-width:700px){input,select,textarea,.amt{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>try{var t=localStorage.getItem('habit-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<main>
+  <header class="hero card">
+    <div class="top"><h1>Thói quen trong tuần</h1><div class="acts"><button class="btn" id="now" hidden>Về tuần này</button><button class="ico" id="theme" aria-label="Đổi giao diện sáng tối"></button></div></div>
+    <div class="nav">
+      <button id="prev" aria-label="Tuần trước"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="range" id="range" aria-live="polite"></div>
+      <button id="next" aria-label="Tuần sau"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="sum" id="sum"></div>
+    <div class="bar"><i id="fill"></i></div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Khu vực của trang">
+    <button class="tab" role="tab" id="t-track" data-tab="track" aria-controls="p-track" aria-selected="true">Theo dõi</button>
+    <button class="tab" role="tab" id="t-review" data-tab="review" aria-controls="p-review" aria-selected="false" tabindex="-1">Tổng kết</button>
+    <button class="tab" role="tab" id="t-plan" data-tab="plan" aria-controls="p-plan" aria-selected="false" tabindex="-1">Kế hoạch</button>
+    <button class="tab" role="tab" id="t-backup" data-tab="backup" aria-controls="p-backup" aria-selected="false" tabindex="-1">Sao lưu</button>
+  </nav>
+
+  <div class="panel" id="p-track" role="tabpanel" aria-labelledby="t-track">
+    <div id="alerts" aria-live="polite"></div>
+    <div id="app"></div>
+    <section class="card days"><p class="cap">Ngày hoàn thành đủ mọi thói quen</p><div class="strip" id="strip"></div></section>
+    <p class="hint">Chạm vòng tròn để đánh dấu. Ô nhỏ bên dưới ghi số phút thực tế, riêng đếm thì ghi số lượng.</p>
+  </div>
+
+  <div class="panel" id="p-review" role="tabpanel" aria-labelledby="t-review" hidden>
+    <section class="card"><h2 class="sec">Tổng kết tuần</h2><div id="review"></div></section>
+    <section class="card"><h2 class="sec">Xu hướng nhiều tuần</h2>
+      <label class="f trsel">Xem theo<select id="trendSel"></select></label>
+      <div class="tr" id="trend"></div>
+    </section>
+  </div>
+
+  <div class="panel" id="p-plan" role="tabpanel" aria-labelledby="t-plan" hidden>
+    <div class="notes">
+      <section class="card"><label class="f" for="planNow"><span class="sec">Kế hoạch tuần này</span><textarea id="planNow" placeholder="Ghi những việc bạn muốn làm trong tuần này"></textarea></label></section>
+      <section class="card"><label class="f" for="planNext"><span class="sec">Kế hoạch tuần sau</span><textarea id="planNext" placeholder="Ghi trước dự định cho tuần kế tiếp, tới tuần đó nó sẽ hiện ở ô bên cạnh"></textarea></label></section>
+    </div>
+    <p class="hint">Mở từng thói quen để đổi tên, đặt mục tiêu, ngày và giờ. Thay đổi áp dụng cho mọi tuần.</p>
+    <div id="settings"></div>
+    <section class="card add"><h2 class="sec">Thêm thói quen</h2><div class="fields"><label class="f">Tên<input id="newName" maxlength="40" placeholder="Ví dụ: Đọc sách"></label><label class="f">Cách ghi<select id="newKind"><option value="time">Đánh dấu và ghi số phút</option><option value="count">Đếm số lần mỗi ngày</option></select></label></div><button class="btn" id="addBtn">Thêm thói quen</button><p id="addMsg" role="status"></p></section>
+    <section class="card ics"><h2 class="sec">Nhắc giờ trên điện thoại</h2>
+      <p class="hint">Tạo tệp lịch (.ics) từ ngày và giờ dự kiến của từng thói quen. Mở tệp trên điện thoại để thêm vào Google Calendar hoặc Lịch của Apple. Điện thoại sẽ nhắc đúng giờ kể cả khi bạn không mở ứng dụng.</p>
+      <div class="icslist" id="icsList"></div>
+      <div class="fields">
+        <label class="f">Chuông nhắc<select id="icsAlarm"><option value="0">Đúng giờ</option><option value="5">Trước 5 phút</option><option value="10" selected>Trước 10 phút</option><option value="15">Trước 15 phút</option><option value="30">Trước 30 phút</option><option value="60">Trước 1 giờ</option></select></label>
+        <label class="f">Lặp lại trong<select id="icsWeeks"><option value="4">4 tuần</option><option value="12" selected>12 tuần (3 tháng)</option><option value="26">26 tuần (6 tháng)</option><option value="52">52 tuần (1 năm)</option><option value="0">Không giới hạn</option></select></label>
+      </div>
+      <div class="row"><button class="btn" id="gcalGo" disabled>Thêm vào Google Calendar</button><button class="btn alt" id="icsGo">Tải tệp lịch (.ics)</button></div>
+      <p class="hint" id="gNote"></p>
+      <div class="gconf" id="gConf" hidden role="group" aria-label="Xác nhận thêm vào Google Calendar"><p id="gConfText"></p><div class="row"><button class="btn" id="gYes">Xác nhận tạo</button><button class="btn alt" id="gNo">Hủy</button></div></div>
+      <div class="icslist" id="gRes"></div>
+      <p class="hint" id="gMsg" role="status"></p>
+      <button class="lnk" id="gForget" hidden>Quên các sự kiện đã thêm để thêm lại</button>
+      <p class="hint" id="icsMsg" role="status"></p>
+      <p class="hint">Đổi giờ sau này thì tải tệp mới. Tùy ứng dụng lịch mà sự kiện cũ được cập nhật hoặc bị trùng, khi đó hãy xóa bản cũ.</p>
+      <textarea id="icsText" hidden readonly aria-label="Nội dung tệp lịch"></textarea>
+    </section>
+  </div>
+
+  <div class="panel" id="p-backup" role="tabpanel" aria-labelledby="t-backup" hidden>
+    <section class="card"><h2 class="sec">Sao lưu</h2>
+      <p class="hint">Tải toàn bộ dữ liệu về một tệp để lưu dự phòng, hoặc khôi phục từ tệp đã tải trước đó. Cách này cũng dùng để chuyển dữ liệu sang điện thoại hoặc máy khác.</p>
+      <div class="bk">
+        <button class="btn" id="bkSave">Tải bản sao lưu</button>
+        <label class="f">Khôi phục từ tệp sao lưu<input type="file" id="bkFile" accept=".json,application/json"></label>
+        <p class="hint" id="bkMsg" role="status"></p>
+        <button class="btn" id="bkGo" hidden>Khôi phục</button>
+        <textarea id="bkText" hidden readonly aria-label="Dữ liệu sao lưu"></textarea>
+      </div>
+    </section>
+  </div>
+
+  <p class="note"><span id="sync"></span> Nhắc giờ và cảnh báo trong ứng dụng chỉ hiện khi bạn đang mở nó. Muốn được nhắc khi đã đóng ứng dụng, hãy dùng tệp lịch (.ics) ở tab Kế hoạch.</p>
+</main>
+<script>
+const Z=()=>[0,0,0,0,0,0,0];
+const COLORS=['var(--water)','var(--move)','var(--rest)','var(--c4)','var(--c5)','var(--c6)'];
+const DEFH=[
+  {id:'water',name:'Uống đủ nước',kind:'count',unit:'ly',goal:7,days:[1,1,1,1,1,1,1],time:'',mins:0,per:8},
+  {id:'move',name:'Tập thể dục',kind:'time',goal:4,days:[1,0,1,0,1,0,1],time:'18:00',mins:30,per:1},
+  {id:'rest',name:'Ngủ sớm / thiền',kind:'time',goal:7,days:[1,1,1,1,1,1,1],time:'22:00',mins:10,per:1}
+];
+const SHORT=['T2','T3','T4','T5','T6','T7','CN'];
+const FULL=['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy','Chủ nhật'];
+const EVENING=18;
+const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const KEY='habit-week-v1';
+const $=id=>document.getElementById(id);
+const cnt=h=>h.kind==='count';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function norm(h,i){
+  const k=h.kind==='count'?'count':'time';
+  return{id:String(h.id||'h'+i),name:String(h.name||'Thói quen').slice(0,40),kind:k,unit:k==='count'?String(h.unit||'lần').slice(0,12):'phút',
+    c:COLORS.includes(h.c)?h.c:COLORS[i%6],goal:Math.max(1,Math.min(7,+h.goal||7)),
+    days:Array.isArray(h.days)&&h.days.length===7?h.days.map(Number):[1,1,1,1,1,1,1],time:typeof h.time==='string'?h.time:'',
+    mins:Math.max(0,Math.min(600,+h.mins||0)),per:Math.max(1,Math.min(99,+h.per||8))};
+}
+const WK=/^\d{4}-\d{2}-\d{2}$/;
+function cleanWeeks(src){
+  const o={};if(!src||typeof src!=='object')return o;
+  Object.keys(src).forEach(k=>{
+    if(!WK.test(k)||!src[k]||typeof src[k]!=='object')return;
+    const w={};
+    Object.keys(src[k]).forEach(f=>{const a=src[k][f];if(/^[\w-]{1,40}$/.test(f)&&Array.isArray(a))w[f]=Z().map((_,i)=>Math.max(0,Math.min(999,Math.round(+a[i])||0)))});
+    o[k]=w;
+  });
+  return o;
+}
+function cleanGcal(src){const o={};if(src&&typeof src==='object'&&!Array.isArray(src))Object.keys(src).forEach(k=>{const v=src[k];if(/^[\w-]{1,40}$/.test(k)&&v&&typeof v.sig==='string')o[k]={sig:v.sig.slice(0,300),at:+v.at||0}});return o}
+function cleanPlans(src){const o={};if(src&&typeof src==='object')Object.keys(src).forEach(k=>{if(WK.test(k)&&src[k])o[k]=String(src[k]).slice(0,5000)});return o}
+let data={habits:null,weeks:{},plans:{}};
+try{
+  let raw=JSON.parse(localStorage.getItem(KEY)||'{}');
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))raw={};
+  if(raw.habits)data=raw;
+  else{
+    const st=raw.settings;
+    data.weeks=raw.weeks||(st?{}:raw);data.plans=raw.plans||{};
+    data.habits=DEFH.map((d,i)=>Object.assign({},d,{c:COLORS[i]},(st&&st[d.id])||{}));
+  }
+}catch(e){}
+if(!Array.isArray(data.habits))data.habits=DEFH.map((d,i)=>Object.assign({},d,{c:COLORS[i]}));
+data.habits=data.habits.map(norm);data.weeks=cleanWeeks(data.weeks);data.plans=cleanPlans(data.plans);data.gcal=cleanGcal(data.gcal);
+const H=()=>data.habits;
+const dirty=new Set();let timer=0,cloud=null,syncState='wait';
+function setSync(s){syncState=s;$('sync').textContent={wait:'Đang kết nối để đồng bộ…',ok:'Đã đồng bộ giữa các thiết bị.',local:(window.claude&&window.claude.standalone?'Dữ liệu lưu trên thiết bị này. Dùng tab Sao lưu để chuyển sang thiết bị khác.':'Chưa đồng bộ, dữ liệu đang lưu trên thiết bị này.'),err:'Đồng bộ chưa thành công, sẽ thử lại khi bạn thay đổi.'}[s]}
+function local(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+function save(){local();[...arguments].forEach(k=>dirty.add(k));if(cloud&&dirty.size&&!timer)timer=setTimeout(flush,700)}
+async function flush(){
+  timer=0;const ks=[...dirty];dirty.clear();let ok=true;
+  for(const k of ks){
+    try{
+      if(k==='cfg')await cloud.col.doc('cfg').set({habits:data.habits,gcal:data.gcal});
+      else await cloud.col.doc('w-'+k).set({w:data.weeks[k]||{},plan:data.plans[k]||''});
+    }catch(e){dirty.add(k);ok=false}
+  }
+  setSync(ok?'ok':'err');
+}
+function mondayOf(d){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}
+const thisMonday=mondayOf(new Date());
+let start=new Date(thisMonday);
+function fmtMin(m){if(m<60)return m+' phút';const h=Math.floor(m/60),r=m%60;return h+' giờ'+(r?' '+r+' phút':'')}
+function rangeLabel(s){
+  const e=addDays(s,6);
+  if(s.getMonth()===e.getMonth()&&s.getFullYear()===e.getFullYear())return s.getDate()+' – '+e.getDate()+' tháng '+(e.getMonth()+1)+', '+e.getFullYear();
+  if(s.getFullYear()===e.getFullYear())return s.getDate()+' tháng '+(s.getMonth()+1)+' – '+e.getDate()+' tháng '+(e.getMonth()+1)+', '+e.getFullYear();
+  return s.getDate()+'/'+(s.getMonth()+1)+'/'+s.getFullYear()+' – '+e.getDate()+'/'+(e.getMonth()+1)+'/'+e.getFullYear();
+}
+function week(){
+  const k=iso(start);if(!data.weeks[k])data.weeks[k]={};const w=data.weeks[k];
+  H().forEach(h=>{
+    if(!Array.isArray(w[h.id]))w[h.id]=Z();
+    if(!cnt(h)&&!Array.isArray(w[h.id+'_m']))w[h.id+'_m']=Z();
+    if(cnt(h)&&!Array.isArray(w[h.id+'_n']))w[h.id+'_n']=w[h.id].map(x=>x?h.per:0);
+  });
+  return w;
+}
+const amtArr=(h,w)=>cnt(h)?w[h.id+'_n']:w[h.id+'_m'];
+function dnW(h,w,i){
+  if(cnt(h)){const a=w[h.id+'_n'],n=a?a[i]:(w[h.id]&&w[h.id][i]?h.per:0);return n>=h.per?1:0}
+  return w[h.id]&&w[h.id][i]?1:0;
+}
+function doneOn(h,date){const w=data.weeks[iso(mondayOf(date))];return !!(w&&dnW(h,w,(date.getDay()+6)%7))}
+function streakEnding(h,date){let n=0,d=new Date(date);while(n<400&&doneOn(h,d)){n++;d.setDate(d.getDate()-1)}return n}
+function planText(h){
+  const n=h.days.filter(Boolean).length;
+  let t=n===7?'Dự kiến mỗi ngày':n===0?'Chưa chọn ngày dự kiến':'Dự kiến '+SHORT.filter((_,i)=>h.days[i]).join(', ');
+  if(h.time)t+=' lúc '+h.time;
+  if(cnt(h))t+=', '+h.per+' '+h.unit+' mỗi ngày';else if(h.mins)t+=', '+h.mins+' phút mỗi lần';
+  return t+'.';
+}
+let cache={days:[],h:{}};
+function build(){
+  const todayIso=iso(new Date());
+  $('strip').innerHTML=H().length?SHORT.map((s,i)=>'<span class="sd'+(iso(addDays(start,i))===todayIso?' today':'')+'"><i></i>'+s+'</span>').join(''):'';
+  if(!H().length){$('app').innerHTML='<p class="hint">Chưa có thói quen nào. Hãy thêm ở tab Kế hoạch.</p>';cache={days:[],h:{}};return}
+  let html='';
+  H().forEach(h=>{
+    const mx=cnt(h)?99:600;
+    html+='<section class="habit" style="--hc:'+h.c+'"><div class="hh"><h2>'+esc(h.name)+'</h2><span></span></div><p class="meta"></p><div class="cells">'+
+      SHORT.map((s,i)=>{const d=addDays(start,i);return '<div class="col'+(iso(d)===todayIso?' today':'')+'"><span class="dn">'+s+'<b>'+d.getDate()+'</b></span><button class="cell" data-h="'+esc(h.id)+'" data-d="'+i+'"></button><input class="amt" type="number" inputmode="numeric" min="0" max="'+mx+'" placeholder="'+esc(h.unit)+'" data-h="'+esc(h.id)+'" data-d="'+i+'" aria-label="Số '+esc(h.unit)+' '+esc(h.name)+', '+FULL[i]+'"></div>'}).join('')+'</div></section>';
+  });
+  $('app').innerHTML=html;
+  const secs=$('app').querySelectorAll('.habit');
+  cache={days:[...$('strip').children],h:{}};
+  H().forEach((h,k)=>{const s=secs[k];cache.h[h.id]={btns:[...s.querySelectorAll('.cell')],inps:[...s.querySelectorAll('.amt')],span:s.querySelector('.hh span'),meta:s.querySelector('.meta')}});
+}
+function paint(){
+  const w=week();let got=0,goal=0,mins=0;
+  cache.days.forEach((el,i)=>el.classList.toggle('full',H().every(h=>dnW(h,w,i))));
+  H().forEach(h=>{
+    const c=cache.h[h.id],arr=amtArr(h,w);let n=0;
+    for(let i=0;i<7;i++){
+      const on=dnW(h,w,i),b=c.btns[i],d=addDays(start,i),lbl=FULL[i]+' '+d.getDate()+'/'+(d.getMonth()+1);
+      n+=on;
+      b.classList.toggle('on',!!on);b.classList.toggle('off',!h.days[i]);
+      b.innerHTML=CHECK+(cnt(h)&&arr[i]&&!on?'<span>'+arr[i]+'</span>':'');
+      if(cnt(h))b.setAttribute('aria-label',h.name+', '+lbl+': '+arr[i]+'/'+h.per+' '+h.unit+', bấm để thêm 1');
+      else{b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',h.name+', '+lbl+(on?', đã xong':', chưa xong'))}
+      if(document.activeElement!==c.inps[i])c.inps[i].value=arr[i]||'';
+    }
+    const tot=arr.reduce((a,b)=>a+b,0);
+    got+=Math.min(n,h.goal);goal+=h.goal;if(!cnt(h))mins+=tot;
+    c.span.textContent=n+'/'+h.goal+' ngày';
+    c.meta.title=c.meta.textContent=planText(h)+(cnt(h)?(tot?' Tuần này đã ghi '+tot+' '+h.unit+'.':''):(tot?' Đã dành '+fmtMin(tot)+'.':''));
+  });
+  $('range').textContent=rangeLabel(start);
+  $('sum').innerHTML='<span>Mục tiêu tuần: <b>'+got+'/'+goal+'</b> lần</span>'+(mins?'<span>Tổng thời gian: <b>'+fmtMin(mins)+'</b></span>':'');
+  $('fill').style.width=(goal?got/goal*100:0)+'%';
+  $('now').hidden=iso(start)===iso(thisMonday);
+  renderAlerts();renderReview();renderTrend();renderIcs();
+}
+function stat(h,w){
+  if(!w)return null;let n=0,t=0;const a=w[h.id+(cnt(h)?'_n':'_m')];
+  for(let i=0;i<7;i++){n+=dnW(h,w,i);t+=a&&a[i]?a[i]:0}
+  return{n,t};
+}
+const dl=(d,u)=>d===0?'bằng tuần trước':(d>0?'+':'−')+Math.abs(d)+' '+u;
+function renderReview(){
+  const w=week(),pw=data.weeks[iso(addDays(start,-7))];
+  let got=0,goal=0,mins=0,pg=0,pm=0,rows='';
+  H().forEach(h=>{
+    const a=stat(h,w),b=stat(h,pw);
+    got+=Math.min(a.n,h.goal);goal+=h.goal;if(!cnt(h))mins+=a.t;
+    if(b){pg+=Math.min(b.n,h.goal);if(!cnt(h))pm+=b.t}
+    rows+='<div class="rv"><span>'+esc(h.name)+'</span><span>'+a.n+'/'+h.goal+' ngày'+(a.t?', '+(cnt(h)?a.t+' '+esc(h.unit):fmtMin(a.t)):'')+'</span><b>'+(b?dl(a.n-b.n,'ngày'):'')+'</b></div>';
+  });
+  if(!H().length){$('review').innerHTML='';return}
+  const dm=mins-pm;
+  const verdict=!pw?'Chưa có dữ liệu tuần trước để so sánh.':got>pg?'Tuần này tốt hơn tuần trước.':got<pg?'Tuần này kém hơn tuần trước.':'Tuần này ngang tuần trước.';
+  $('review').innerHTML='<p class="verdict">'+verdict+'</p>'+
+    '<div class="rv tt"><span>Mục tiêu đạt</span><span>'+got+'/'+goal+' lần</span><b>'+(pw?dl(got-pg,'lần'):'')+'</b></div>'+
+    '<div class="rv tt"><span>Tổng thời gian</span><span>'+fmtMin(mins)+'</span><b>'+(pw?(dm===0?'bằng tuần trước':(dm>0?'+':'−')+fmtMin(Math.abs(dm))):'')+'</b></div>'+rows;
+}
+function trendOpts(){
+  const sel=$('trendSel'),key=H().map(h=>h.id+'|'+h.name).join('~');
+  if(sel.dataset.k!==key){
+    const cur=sel.value;
+    sel.innerHTML='<option value="all">Tất cả thói quen</option>'+H().map(h=>'<option value="'+esc(h.id)+'">'+esc(h.name)+'</option>').join('');
+    sel.dataset.k=key;sel.value=H().some(h=>h.id===cur)?cur:'all';
+  }
+  return sel.value;
+}
+function barSvg(vals,labels,max,cur,fill,desc){
+  const W=320,Ht=134,top=18,bot=24,n=vals.length,bw=W/n,ph=Ht-top-bot;
+  let s='<svg viewBox="0 0 '+W+' '+Ht+'" role="img" aria-label="'+esc(desc)+'"><line x1="0" x2="'+W+'" y1="'+(top+ph)+'" y2="'+(top+ph)+'" stroke="var(--line)" stroke-width="1.5"/>';
+  vals.forEach((v,i)=>{
+    const h=max?Math.max(v?3:2,v/max*ph):2,x=i*bw+bw*.2,w=bw*.6,y=top+ph-h,c=i===cur?' class="cur"':'',cx=(i*bw+bw/2).toFixed(1);
+    s+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="3" style="fill:'+fill+'" opacity="'+(i===cur?1:v?.45:.2)+'"/>'+
+      '<text'+c+' x="'+cx+'" y="'+(y-4).toFixed(1)+'">'+v+'</text><text'+c+' x="'+cx+'" y="'+(Ht-7)+'">'+labels[i]+'</text>';
+  });
+  return s+'</svg>';
+}
+function renderTrend(){
+  const el=$('trend');
+  if(!H().length){el.innerHTML='';return}
+  const sel=trendOpts(),h=H().find(x=>x.id===sel),N=8,ws=[];
+  for(let i=0;i<N;i++)ws.push(addDays(start,-7*(N-1-i)));
+  const rows=ws.map(d=>{
+    const w=data.weeks[iso(d)];let got=0,goal=0,t=0;
+    (h?[h]:H()).forEach(x=>{goal+=x.goal;const s=w?stat(x,w):{n:0,t:0};got+=Math.min(s.n,x.goal);if(h||!cnt(x))t+=s.t});
+    return{pct:goal?Math.round(got/goal*100):0,t};
+  });
+  const labels=ws.map(d=>d.getDate()+'/'+(d.getMonth()+1)),fill=h?h.c:'var(--ink)';
+  const tt=h?(cnt(h)?'Số '+h.unit+' mỗi tuần':'Thời gian mỗi tuần (phút)'):'Tổng thời gian mỗi tuần (phút)';
+  const dsc=(t,v)=>t+': '+labels.map((l,i)=>'tuần '+l+' '+v[i]).join(', ');
+  const p=rows.map(r=>r.pct),t=rows.map(r=>r.t);
+  el.innerHTML='<h3>Mức đạt mục tiêu mỗi tuần (%)</h3>'+barSvg(p,labels,100,N-1,fill,dsc('Mức đạt mục tiêu (%)',p))+
+    '<h3>'+esc(tt)+'</h3>'+barSvg(t,labels,Math.max.apply(null,t),N-1,fill,dsc(tt,t))+
+    '<p class="hint">Mỗi cột là một tuần, ghi ngày bắt đầu tuần. Cột đậm là tuần đang xem.</p>';
+}
+function renderAlerts(){
+  const el=$('alerts');
+  if(iso(start)!==iso(thisMonday)){el.innerHTML='';return}
+  const now=new Date(),idx=(now.getDay()+6)%7,cur=now.getHours()*60+now.getMinutes(),w=week(),out=[];
+  H().forEach(h=>{
+    const done=dnW(h,w,idx),nm=esc(h.name);
+    if(h.time&&h.days[idx]&&!done){
+      const p=h.time.split(':'),diff=cur-(+p[0]*60+ +p[1]);
+      if(diff>=30)out.push(['late','<b>Quá giờ '+nm+'</b>, dự kiến lúc '+h.time+' mà bạn chưa hoàn thành.']);
+      else if(diff>=0)out.push(['due','<b>Đến giờ '+nm+'</b> ('+h.time+').']);
+    }
+    if(!done&&now.getHours()>=EVENING){
+      const st=streakEnding(h,addDays(now,-1));
+      if(st>=2)out.push(['warn','Chuỗi <b>'+st+' ngày</b> của “'+nm+'” sẽ đứt nếu hôm nay chưa làm.']);
+    }
+    let past=0;for(let i=0;i<idx;i++)past+=dnW(h,w,i);
+    const behind=Math.ceil(h.goal*idx/7)-past;
+    if(behind>0)out.push(['warn','<b>'+nm+'</b>: đang tụt '+behind+' ngày so với nhịp mục tiêu '+h.goal+' ngày mỗi tuần.']);
+  });
+  const order={due:0,late:1,warn:2};
+  out.sort((a,b)=>order[a[0]]-order[b[0]]);
+  el.innerHTML=out.map(a=>'<div class="alert '+a[0]+'">'+a[1]+'</div>').join('');
+}
+const openSet=new Set();
+function buildSettings(){
+  $('settings').innerHTML=H().map(h=>{
+    const extra=cnt(h)?'<label class="f">Số '+esc(h.unit)+' mỗi ngày<input type="number" inputmode="numeric" min="1" max="99" data-f="per" value="'+h.per+'"></label><label class="f">Đơn vị đếm<input data-f="unit" maxlength="12" value="'+esc(h.unit)+'"></label>':'<label class="f">Thời lượng dự kiến (phút)<input type="number" inputmode="numeric" min="0" max="600" step="5" data-f="mins" value="'+h.mins+'"></label>';
+    return '<details class="pset" style="--hc:'+h.c+'" data-h="'+esc(h.id)+'"'+(openSet.has(h.id)?' open':'')+'><summary><i class="sw"></i><span>'+esc(h.name)+'</span><small>'+h.goal+' ngày/tuần</small></summary><div class="pbody"><div class="ph"><input class="nm" data-f="name" maxlength="40" value="'+esc(h.name)+'" aria-label="Tên thói quen"><button class="del">Xóa</button></div><div class="fields">'+
+      '<label class="f">Mục tiêu mỗi tuần<select data-f="goal">'+[1,2,3,4,5,6,7].map(n=>'<option value="'+n+'"'+(n===h.goal?' selected':'')+'>'+n+' ngày</option>').join('')+'</select></label>'+
+      '<label class="f">Giờ dự kiến<input type="time" data-f="time" value="'+h.time+'"></label>'+extra+
+      '</div><div class="chips" role="group" aria-label="Ngày dự kiến của '+esc(h.name)+'">'+
+      SHORT.map((d,i)=>'<button class="chip" data-i="'+i+'" aria-pressed="'+(h.days[i]?'true':'false')+'" aria-label="'+FULL[i]+'">'+d+'</button>').join('')+'</div></div></details>';
+  }).join('');
+}
+function setPlans(){$('planNow').value=data.plans[iso(start)]||'';$('planNext').value=data.plans[iso(addDays(start,7))]||''}
+function rebuildAll(){buildSettings();build();paint()}
+function changeWeek(s){start=s;build();paint();setPlans()}
+const hOf=el=>H().find(x=>x.id===el.closest('[data-h]').dataset.h);
+$('app').addEventListener('click',e=>{
+  const b=e.target.closest('.cell');if(!b)return;
+  const h=hOf(b),i=+b.dataset.d,w=week();
+  if(cnt(h)){const a=w[h.id+'_n'];a[i]=Math.min(99,a[i]+1)}
+  else if(w[h.id][i]){w[h.id][i]=0;w[h.id+'_m'][i]=0}
+  else{w[h.id][i]=1;if(!w[h.id+'_m'][i]&&h.mins)w[h.id+'_m'][i]=h.mins}
+  save(iso(start));paint();b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+});
+$('app').addEventListener('change',e=>{
+  const inp=e.target.closest('.amt');if(!inp)return;
+  const h=hOf(inp),i=+inp.dataset.d,w=week();
+  const v=Math.max(0,Math.min(cnt(h)?99:600,Math.round(+inp.value)||0));inp.value=v||'';
+  if(cnt(h))w[h.id+'_n'][i]=v;else{w[h.id+'_m'][i]=v;if(v>0)w[h.id][i]=1}
+  save(iso(start));paint();
+});
+$('trendSel').addEventListener('change',renderTrend);
+$('settings').addEventListener('click',e=>{
+  const c=e.target.closest('.chip'),x=e.target.closest('.del');
+  if(c){const h=hOf(c),i=+c.dataset.i;h.days[i]=h.days[i]?0:1;c.setAttribute('aria-pressed',h.days[i]?'true':'false');save('cfg');paint()}
+  else if(x){
+    if(!x.dataset.sure){x.dataset.sure=1;x.textContent='Bấm lần nữa để xóa';setTimeout(()=>{if(x.isConnected){delete x.dataset.sure;x.textContent='Xóa'}},4000)}
+    else{const h=hOf(x);data.habits=H().filter(y=>y!==h);save('cfg');rebuildAll()}
+  }
+});
+$('settings').addEventListener('change',e=>{
+  const f=e.target.dataset.f;if(!f)return;
+  const h=hOf(e.target),v=e.target.value;
+  if(f==='goal')h.goal=+v;
+  else if(f==='mins'){h.mins=Math.max(0,Math.min(600,Math.round(+v)||0));e.target.value=h.mins}
+  else if(f==='per'){h.per=Math.max(1,Math.min(99,Math.round(+v)||1));e.target.value=h.per}
+  else if(f==='unit'){h.unit=v.trim().slice(0,12)||'lần';e.target.value=h.unit}
+  else if(f==='name'){h.name=v.trim().slice(0,40)||h.name;e.target.value=h.name}
+  else h.time=v;
+  save('cfg');
+  const sm=e.target.closest('details').querySelector('summary small');if(sm)sm.textContent=h.goal+' ngày/tuần';
+  if(f==='name'||f==='unit')rebuildAll();else paint();
+});
+$('addBtn').onclick=()=>{
+  const nm=$('newName').value.trim(),msg=$('addMsg');
+  if(!nm){msg.textContent='Hãy nhập tên thói quen.';$('newName').focus();return}
+  if(H().length>=8){msg.textContent='Bạn có thể theo dõi tối đa 8 thói quen.';return}
+  const k=$('newKind').value;
+  data.habits.push(norm({id:'h'+Date.now().toString(36),name:nm,kind:k,unit:'lần',c:COLORS[H().length%6],goal:5,days:[1,1,1,1,1,0,0],time:'',mins:k==='time'?15:0,per:1},H().length));
+  msg.textContent='';$('newName').value='';save('cfg');rebuildAll();
+};
+$('planNow').addEventListener('input',e=>{const k=iso(start);data.plans[k]=e.target.value;save(k)});
+$('planNext').addEventListener('input',e=>{const k=iso(addDays(start,7));data.plans[k]=e.target.value;save(k)});
+$('prev').onclick=()=>changeWeek(addDays(start,-7));
+$('next').onclick=()=>changeWeek(addDays(start,7));
+$('now').onclick=()=>changeWeek(new Date(thisMonday));
+setInterval(renderAlerts,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderAlerts()});
+$('settings').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.h){if(d.open)openSet.add(d.dataset.h);else openSet.delete(d.dataset.h)}},true);
+function showTab(t){
+  document.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.tab===t;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1});
+  document.querySelectorAll('.panel').forEach(p=>{p.hidden=p.id!=='p-'+t});
+}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)showTab(b.dataset.tab)});
+document.querySelector('.tabs').addEventListener('keydown',e=>{
+  if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+  const t=[...document.querySelectorAll('.tab')],i=t.indexOf(document.activeElement);if(i<0)return;
+  const n=t[(i+(e.key==='ArrowRight'?1:t.length-1))%t.length];n.focus();showTab(n.dataset.tab);
+});
+const SUN='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+const mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+function effTheme(){return document.documentElement.getAttribute('data-theme')||(mq&&mq.matches?'dark':'light')}
+function paintTheme(){
+  const dark=effTheme()==='dark',b=$('theme');
+  b.innerHTML=dark?SUN:MOON;
+  b.setAttribute('aria-label',dark?'Chuyển sang giao diện sáng':'Chuyển sang giao diện tối');
+  b.title=b.getAttribute('aria-label');
+}
+$('theme').onclick=()=>{
+  const n=effTheme()==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',n);
+  try{localStorage.setItem('habit-theme',n)}catch(e){}
+  paintTheme();
+};
+if(mq&&mq.addEventListener)mq.addEventListener('change',paintTheme);
+paintTheme();
+const BYDAY=['MO','TU','WE','TH','FR','SA','SU'];
+const TIME_OK=/^([01]\d|2[0-3]):[0-5]\d$/;
+const icsEligible=()=>H().filter(h=>TIME_OK.test(h.time)&&h.days.some(Boolean));
+function icsEsc(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n|\r/g,'\\n')}
+function u8(ch){const c=ch.codePointAt(0);return c<0x80?1:c<0x800?2:c<0x10000?3:4}
+function icsFold(line){
+  let out='',cur=0,lim=75;
+  for(const ch of line){const n=u8(ch);if(cur+n>lim){out+='\r\n ';cur=0;lim=74}out+=ch;cur+=n}
+  return out;
+}
+const p2=n=>String(n).padStart(2,'0');
+const icsLocal=d=>d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'T'+p2(d.getHours())+p2(d.getMinutes())+'00';
+function nextStart(h,now){const t=h.time.split(':').map(Number);for(let o=0;o<=7;o++){const d=addDays(now,o);d.setHours(t[0],t[1],0,0);if(h.days[(d.getDay()+6)%7]&&d>now)return d}return null}
+const durMin=h=>!cnt(h)&&h.mins?h.mins:15;
+const rruleOf=(h,weeks)=>'FREQ=WEEKLY;BYDAY='+BYDAY.filter((_,i)=>h.days[i]).join(',')+(weeks?';COUNT='+weeks*h.days.filter(Boolean).length:'');
+function buildIcs(alarm,weeks){
+  const now=new Date();
+  const stamp=now.getUTCFullYear()+p2(now.getUTCMonth()+1)+p2(now.getUTCDate())+'T'+p2(now.getUTCHours())+p2(now.getUTCMinutes())+p2(now.getUTCSeconds())+'Z';
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Thoi quen trong tuan//VI','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Thói quen'];
+  icsEligible().forEach(h=>{
+    const sd=nextStart(h,now);
+    if(!sd)return;
+    const ed=new Date(sd.getTime()+durMin(h)*60000);
+    const desc='Thói quen: '+h.name+'. Mục tiêu '+h.goal+' ngày mỗi tuần.'+(cnt(h)?' Khoảng '+h.per+' '+h.unit+' mỗi ngày.':'');
+    L.push('BEGIN:VEVENT','UID:'+String(h.id).replace(/[^\w-]/g,'')+'@thoi-quen','DTSTAMP:'+stamp,'DTSTART:'+icsLocal(sd),'DTEND:'+icsLocal(ed),
+      'RRULE:'+rruleOf(h,weeks),
+      'SUMMARY:'+icsEsc(h.name),'DESCRIPTION:'+icsEsc(desc),
+      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(h.name),'TRIGGER:'+(alarm?'-PT'+alarm+'M':'PT0S'),'END:VALARM','END:VEVENT');
+  });
+  L.push('END:VCALENDAR');
+  return L.map(icsFold).join('\r\n')+'\r\n';
+}
+function renderIcs(){
+  const rows=H().map(h=>{
+    const ok=TIME_OK.test(h.time)&&h.days.some(Boolean);
+    const when=h.days.every(Boolean)?'mỗi ngày':SHORT.filter((_,i)=>h.days[i]).join(', ');
+    const gd=data.gcal[h.id],gs=ok&&gd?(gd.sig===gSig(h)?', đã thêm vào Google Calendar':', đã thêm với lịch khác'):'';
+    const note=ok?esc(when)+' lúc '+esc(h.time)+gs:(TIME_OK.test(h.time)?'chưa chọn ngày, sẽ không được thêm':'chưa đặt giờ, sẽ không được thêm');
+    return '<div class="ii'+(ok?'':' skip')+'" style="--hc:'+h.c+'"><i class="sw"></i><span>'+esc(h.name)+'</span><small>'+note+'</small></div>';
+  });
+  $('icsList').innerHTML=rows.join('')||'<p class="hint">Chưa có thói quen.</p>';
+  $('icsGo').disabled=!icsEligible().length;
+  const todo=icsEligible().filter(x=>!gDone(x));
+  $('gcalGo').disabled=gBusy||gState!=='ok'||!todo.length;
+  $('gForget').hidden=!Object.keys(data.gcal).length;
+  $('gNote').textContent=gState==='checking'?'Đang kiểm tra kết nối Google Calendar…':gState==='absent'?(window.claude&&window.claude.standalone?'Ứng dụng này tạo tệp lịch (.ics). Mở tệp trên điện thoại để thêm vào ứng dụng Lịch, kể cả Google Calendar.':'Thêm thẳng vào Google Calendar chỉ dùng được khi mở trang trong claude.ai. Bạn vẫn dùng được tệp .ics.'):icsEligible().length&&!todo.length?'Lịch hiện tại đã được thêm vào Google Calendar. Đổi giờ, ngày hoặc lựa chọn bên trên rồi thêm lại nếu cần.':'Cần kết nối Google Calendar trong claude.ai (Cài đặt, Kết nối). Lần đầu trang sẽ xin phép bạn.';
+}
+$('icsGo').onclick=async()=>{
+  const txt=buildIcs(+$('icsAlarm').value,+$('icsWeeks').value),msg=$('icsMsg');
+  try{
+    const dl=window.claude&&claude.use?await claude.use('downloads'):null;
+    if(!dl)throw 0;
+    await dl.save({filename:'thoi-quen-nhac-gio.ics',data:txt});
+    msg.textContent='Đã gửi tệp lịch để tải về. Mở tệp trên điện thoại hoặc nhập vào ứng dụng lịch của bạn.';
+  }catch(e){
+    if(e&&e.code==='declined'){msg.textContent='Bạn đã hủy tải xuống.';return}
+    $('icsText').value=txt;$('icsText').hidden=false;
+    msg.textContent='Chưa tải trực tiếp được. Hãy sao chép đoạn văn bản bên dưới, lưu thành tệp có đuôi .ics rồi nhập vào ứng dụng lịch.';
+  }
+};
+const GS='Google Calendar',GT='create_event';
+const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){return ''}})();
+function isoOff(d){const o=-d.getTimezoneOffset(),a=Math.abs(o);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'T'+p2(d.getHours())+':'+p2(d.getMinutes())+':00'+(o<0?'-':'+')+p2(Math.floor(a/60))+':'+p2(a%60)}
+const gSig=h=>[h.name,h.time,h.days.join(''),durMin(h),$('icsAlarm').value,$('icsWeeks').value].join('|');
+const gDone=h=>!!(data.gcal[h.id]&&data.gcal[h.id].sig===gSig(h));
+let gMcp=null,gState='checking',gBusy=false;
+const typeOf=s=>s&&(Array.isArray(s.type)?s.type[0]:s.type);
+const gBad=w=>({err:'Công cụ tạo sự kiện của kết nối này có định dạng mình chưa hỗ trợ ('+w+'), nên chưa tạo gì cả. Bạn dùng tệp .ics bên cạnh nhé.'});
+function gcalInput(schema,h,sd,ed,weeks,alarm){
+  const P=(schema&&schema.properties)||{},req=Array.isArray(schema&&schema.required)?schema.required:[];
+  const has=k=>Object.prototype.hasOwnProperty.call(P,k),pick=ks=>ks.find(has),out={};
+  const sk=pick(['summary','title','name','subject']);if(!sk||typeOf(P[sk])!=='string')return gBad('tiêu đề');out[sk]=h.name;
+  const dk=pick(['description','notes','body']);if(dk&&typeOf(P[dk])==='string')out[dk]='Thói quen: '+h.name+'. Mục tiêu '+h.goal+' ngày mỗi tuần.';
+  const stK=pick(['start','start_time','startTime','start_datetime','startDateTime']),enK=pick(['end','end_time','endTime','end_datetime','endDateTime']);
+  if(!stK||!enK)return gBad('giờ bắt đầu và kết thúc');
+  const tzOf=o=>['timeZone','time_zone','timezone'].find(x=>o&&Object.prototype.hasOwnProperty.call(o,x));
+  const val=(k,d)=>{
+    const s=P[k];
+    if(typeOf(s)==='object'&&s.properties){const k2=['dateTime','date_time','datetime'].find(x=>Object.prototype.hasOwnProperty.call(s.properties,x));if(!k2)return;const o={};o[k2]=isoOff(d);const t=tzOf(s.properties);if(t&&TZ)o[t]=TZ;return o}
+    if(typeOf(s)==='string')return isoOff(d);
+  };
+  const sv=val(stK,sd),ev=val(enK,ed);if(sv===undefined||ev===undefined)return gBad('kiểu giờ');out[stK]=sv;out[enK]=ev;
+  const tk=tzOf(P);if(tk&&typeOf(P[tk])==='string'&&TZ)out[tk]=TZ;
+  const rk=pick(['recurrence','recurrence_rules','recurrenceRules','rrule']);
+  if(!rk)return {err:'Kết nối này không có tùy chọn tạo sự kiện lặp hàng tuần, nên chưa tạo gì cả. Bạn dùng tệp .ics bên cạnh nhé.'};
+  const rr='RRULE:'+rruleOf(h,weeks);
+  if(typeOf(P[rk])==='array')out[rk]=[rr];else if(typeOf(P[rk])==='string')out[rk]=rr;else return gBad('kiểu lặp');
+  let alarmSet=false;const mk=pick(['reminders']),mp=mk&&typeOf(P[mk])==='object'&&P[mk].properties;
+  if(mp){
+    const ov=Object.prototype.hasOwnProperty.call(mp,'overrides'),ud=['useDefault','use_default'].find(x=>Object.prototype.hasOwnProperty.call(mp,x));
+    if(ov&&ud){const o={};o[ud]=false;o.overrides=[{method:'popup',minutes:alarm}];out[mk]=o;alarmSet=true}
+  }
+  const ck=pick(['calendarId','calendar_id']);
+  if(ck&&req.includes(ck))out[ck]=P[ck].default||'primary';
+  const miss=req.filter(k=>!(k in out));
+  if(miss.length)return {err:'Công cụ tạo sự kiện đòi thêm thông tin mình chưa biết điền ('+miss.slice(0,4).join(', ').slice(0,80)+'), nên chưa tạo gì cả. Bạn dùng tệp .ics bên cạnh nhé.'};
+  return {input:out,alarmSet};
+}
+function gErr(e,schema){
+  const c=e&&e.code,M={
+    needs_reauth:'Cần kết nối lại Google Calendar: vào claude.ai, Cài đặt, Kết nối.',
+    server_not_connected:'Bạn chưa kết nối Google Calendar. Hãy thêm kết nối trong claude.ai (Cài đặt, Kết nối) rồi tải lại trang.',
+    approval_required:'Cần bạn cho phép. Hãy mở trang này trong claude.ai để được hỏi quyền.',
+    not_granted:'Bạn chưa cho phép trang dùng Google Calendar.',consent_required:'Bạn chưa cho phép trang dùng Google Calendar.',
+    blocked_by_policy:'Tổ chức của bạn đã chặn kết nối này.',not_in_manifest:'Trang chưa được cấp quyền dùng công cụ tạo sự kiện.',
+    rate_limited:'Google Calendar đang giới hạn tốc độ, hãy thử lại sau ít phút.',cancelled:'Đã hủy.',user_changed:'Tài khoản đã đổi, hãy tải lại trang.'
+  };
+  if(M[c])return M[c];
+  if(schema)return 'Chưa đọc được định dạng công cụ tạo sự kiện nên mình không tạo gì cả. Bạn dùng tệp .ics bên cạnh nhé.';
+  if(c==='server_unavailable'||c==='upstream_error'||c==='transform_error')return 'Không rõ sự kiện đã được tạo hay chưa. Hãy kiểm tra Google Calendar trước khi thử lại để tránh trùng.';
+  if(c==='tool_error')return 'Google Calendar báo lỗi: '+String(e.message||'').slice(0,160);
+  return 'Có lỗi không xác định'+(c?' ('+String(c).slice(0,40)+')':'')+'.';
+}
+function gShow(plan,rows){
+  $('gRes').innerHTML=plan.map(p=>'<div class="ii" style="--hc:'+p.h.c+'"><i class="sw"></i><span>'+esc(p.h.name)+'</span><small></small></div>').join('');
+  [...$('gRes').children].forEach((el,i)=>{el.querySelector('small').textContent=rows[plan[i].h.id]||'Chưa thử'});
+}
+async function gcalRun(){
+  if(gBusy||!gMcp)return;gBusy=true;const msg=$('gMsg');$('gRes').innerHTML='';renderIcs();
+  try{
+    msg.textContent='Đang kiểm tra kết nối…';
+    try{const perm=await claude.use('permissions');if(perm&&perm.request)await perm.request(['mcp:'+GS])}catch(e){}
+    let desc;try{desc=await gMcp.describeTool(GS,GT)}catch(e){msg.textContent=gErr(e,true);return}
+    const weeks=+$('icsWeeks').value,alarm=+$('icsAlarm').value,now=new Date(),plan=[];
+    for(const h of icsEligible().filter(x=>!gDone(x))){
+      const sd=nextStart(h,now);if(!sd)continue;
+      const r=gcalInput(desc&&desc.inputSchema,h,sd,new Date(sd.getTime()+durMin(h)*60000),weeks,alarm);
+      if(r.err){msg.textContent=r.err;return}plan.push({h,r});
+    }
+    if(!plan.length){msg.textContent='Không có thói quen nào cần tạo.';return}
+    const rows={};let made=0,failed=false;
+    for(const p of plan){
+      rows[p.h.id]='Đang tạo…';gShow(plan,rows);
+      try{
+        await gMcp.callTool(GS,GT,p.r.input,typeof AbortSignal!=='undefined'&&AbortSignal.timeout?{signal:AbortSignal.timeout(30000)}:undefined);
+        data.gcal[p.h.id]={sig:gSig(p.h),at:Date.now()};save('cfg');made++;rows[p.h.id]='Đã tạo';
+      }catch(e){rows[p.h.id]=gErr(e,false);failed=true;gShow(plan,rows);break}
+      gShow(plan,rows);
+    }
+    const noAlarm=plan.some(p=>!p.r.alarmSet);
+    msg.textContent=failed?'Đã tạo '+made+'/'+plan.length+' sự kiện, dừng ở lỗi bên trên. Các thói quen sau đó chưa được thử.':'Đã tạo '+made+' sự kiện lặp hàng tuần trong Google Calendar.'+(noAlarm?' Chuông nhắc dùng mặc định của lịch vì kết nối này không cho đặt riêng.':' Chuông nhắc đã đặt theo lựa chọn của bạn.');
+  }finally{gBusy=false;renderIcs()}
+}
+$('gcalGo').onclick=()=>{
+  const todo=icsEligible().filter(h=>!gDone(h));if(!todo.length||gBusy)return;
+  $('gConfText').textContent='Sẽ tạo '+todo.length+' sự kiện lặp hàng tuần trong lịch mặc định của tài khoản Google đã kết nối: '+todo.map(h=>h.name).join(', ')+'. Trang không xóa hay sửa được sự kiện sau khi tạo; muốn bỏ thì bạn xóa trong Google Calendar.';
+  $('gConf').hidden=false;$('gYes').focus();
+};
+$('gNo').onclick=()=>{$('gConf').hidden=true;$('gcalGo').focus()};
+$('gYes').onclick=()=>{$('gConf').hidden=true;gcalRun()};
+$('gForget').onclick=()=>{data.gcal={};save('cfg');$('gMsg').textContent='Đã quên các sự kiện đã thêm. Lần sau trang sẽ tạo lại từ đầu.';$('gRes').innerHTML='';renderIcs()};
+$('icsAlarm').addEventListener('change',renderIcs);$('icsWeeks').addEventListener('change',renderIcs);
+(async()=>{
+  try{gMcp=window.claude&&claude.use?await claude.use('mcp'):null}catch(e){gMcp=null}
+  gState=gMcp?'ok':'absent';renderIcs();
+})();
+async function initCloud(){
+  try{
+    if(!(window.claude&&claude.use))return setSync('local');
+    const db=await claude.use('db'),user=await claude.use('user');
+    const id=user&&await user.id();
+    if(!db||!id)return setSync('local');
+    const col=db.collection('data/users/'+id);let ready=false;
+    col.onSnapshot(snap=>{
+      let changed=false;
+      snap.docs.forEach(d=>{
+        if(d.metadata.hasPendingWrites)return;
+        const v=d.data();if(!v)return;
+        if(d.id==='cfg'&&Array.isArray(v.habits)){const nh=v.habits.map(norm);if(JSON.stringify(nh)!==JSON.stringify(data.habits)){data.habits=nh;changed=true}const ng=cleanGcal(v.gcal);if(JSON.stringify(ng)!==JSON.stringify(data.gcal)){data.gcal=ng;changed=true}}
+        else if(d.id.startsWith('w-')){
+          const k=d.id.slice(2);if(!WK.test(k))return;
+          const nw=cleanWeeks({[k]:v.w})[k]||{};
+          if(JSON.stringify(data.weeks[k]||{})!==JSON.stringify(nw)){data.weeks[k]=nw;changed=true}
+          const np=String(v.plan||'').slice(0,5000);if((data.plans[k]||'')!==np){data.plans[k]=np;changed=true}
+        }
+      });
+      if(!snap.metadata.fromCache&&!ready){
+        ready=true;cloud={col};
+        const have=new Set(snap.docs.map(d=>d.id));
+        if(!have.has('cfg'))dirty.add('cfg');
+        Object.keys(data.weeks).forEach(k=>{if(!have.has('w-'+k)&&/[1-9]/.test(JSON.stringify(data.weeks[k])))dirty.add(k)});
+        Object.keys(data.plans).forEach(k=>{if(!have.has('w-'+k)&&data.plans[k])dirty.add(k)});
+        if(dirty.size)flush();else setSync('ok');
+      }
+      if(changed){
+        local();
+        if(!$('settings').contains(document.activeElement))buildSettings();
+        build();paint();
+        if(!/^plan/.test(document.activeElement&&document.activeElement.id||''))setPlans();
+      }
+    },()=>setSync('err'));
+  }catch(e){setSync('local')}
+}
+$('bkSave').onclick=async()=>{
+  const json=JSON.stringify({app:'habit-tracker',v:2,exported:iso(new Date()),habits:data.habits,weeks:data.weeks,plans:data.plans},null,2),msg=$('bkMsg');
+  try{
+    const dl=window.claude&&claude.use?await claude.use('downloads'):null;
+    if(!dl)throw 0;
+    await dl.save({filename:'thoi-quen-'+iso(new Date())+'.json',data:json});
+    msg.textContent='Đã gửi bản sao lưu để tải về.';
+  }catch(e){
+    if(e&&e.code==='declined'){msg.textContent='Bạn đã hủy tải xuống.';return}
+    $('bkText').value=json;$('bkText').hidden=false;
+    msg.textContent='Chưa tải trực tiếp được. Hãy sao chép đoạn văn bản bên dưới và lưu thành tệp .json.';
+  }
+};
+let pending=null;
+$('bkFile').addEventListener('change',e=>{
+  const f=e.target.files[0],msg=$('bkMsg');$('bkGo').hidden=true;pending=null;if(!f)return;
+  if(f.size>2e6){msg.textContent='Tệp quá lớn để khôi phục.';return}
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const o=JSON.parse(r.result);if(!o||!Array.isArray(o.habits)||!o.weeks)throw 0;
+      pending={habits:o.habits.slice(0,8).map(norm),weeks:cleanWeeks(o.weeks),plans:cleanPlans(o.plans)};
+      msg.textContent='Tệp có '+pending.habits.length+' thói quen và '+Object.keys(pending.weeks).length+' tuần. Khôi phục sẽ thay danh sách thói quen và ghi đè các tuần có trong tệp.';
+      $('bkGo').hidden=false;
+    }catch(x){msg.textContent='Tệp này không phải bản sao lưu hợp lệ.'}
+  };
+  r.readAsText(f);
+});
+$('bkGo').onclick=()=>{
+  if(!pending)return;
+  data.habits=pending.habits;Object.assign(data.weeks,pending.weeks);Object.assign(data.plans,pending.plans);
+  save('cfg',...Object.keys(pending.weeks),...Object.keys(pending.plans));
+  pending=null;$('bkGo').hidden=true;$('bkFile').value='';$('bkMsg').textContent='Đã khôi phục dữ liệu.';
+  rebuildAll();setPlans();
+};
+setSync('wait');
+setTimeout(()=>{if(syncState==='wait')setSync('local')},10000);
+if(window.claude&&window.claude.standalone)$('gcalGo').hidden=true;
+buildSettings();build();paint();setPlans();initCloud();
+</script>
+<script>
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+</script>
+</body>
+</html>
